@@ -26,7 +26,7 @@ pnpm play
 ## Versions
 
 - Code and config: Yandex web build `scr=19`, `cnf=820`, online on 2026-12-22
-- Poki serves its own build of the same code, `scr=19`, `cnf=821`. Compared with the one here, matches after the tutorial last 300 or 500 seconds instead of 600, there is no wait between ads, sounds are `.mp3`, and nothing is saved outside the browser. Cards and combat are the same.
+- Poki serves its own build of the same code, `scr=19`, `cnf=821`. Compared with the one here, matches after the tutorial last 300 or 500 seconds instead of 600, there is no wait between ads, sounds are `.mp3`, nothing is saved outside the browser, and troops are drawn smaller (see [Local play](#local-play)). Cards and combat are the same.
 - Art and sounds: Android APK 1.1.23, which has them at full size. The web builds only serve art at 0.7 scale.
 
 The server code is not included. The game's servers are offline and it was never shipped to players.
