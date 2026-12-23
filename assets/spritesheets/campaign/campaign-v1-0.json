@@ -40,14 +40,6 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":92,"h":92},
 	"sourceSize": {"w":92,"h":92}
 },
-"campaignMenu_closeBack.png":
-{
-	"frame": {"x":1869,"y":1069,"w":154,"h":120},
-	"rotated": true,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":154,"h":120},
-	"sourceSize": {"w":154,"h":120}
-},
 "campaignMenu_minimalBubblePic.png":
 {
 	"frame": {"x":1964,"y":3,"w":80,"h":20},

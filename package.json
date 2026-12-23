@@ -1,0 +1,23 @@
+{
+  "name": "like-a-king",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "play": "node tools/play/serve.mjs",
+    "shot": "node tools/play/shot.mjs",
+    "lab": "node tools/play/lab.mjs",
+    "stats": "node tools/generate_card_stats.mjs",
+    "decompile": "node tools/decompile/decompile.mjs",
+    "bundle": "node tools/decompile/rebuild.mjs"
+  },
+  "dependencies": {
+    "@babel/generator": "^8.1.9",
+    "@babel/parser": "^8.1.9",
+    "@babel/traverse": "^8.1.8",
+    "@babel/types": "^8.1.8",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "webcrack": "^2.16.0"
+  }
+}

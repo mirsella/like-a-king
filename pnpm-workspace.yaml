@@ -1,0 +1,4 @@
+# Neither is needed: esbuild ships its binary as a package, and webcrack only uses isolated-vm for a step we skip.
+allowBuilds:
+  esbuild: false
+  isolated-vm: false
