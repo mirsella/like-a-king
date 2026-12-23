@@ -1,21 +1,27 @@
 # Like A King
 
-Decompiled code, config, art and sounds of the game Like A King.
+Decompiled code, config, art and sounds of the game Like A King. It runs from this repo, so you can change something and play it:
 
-**How combat works** (attack range, hitboxes, area of effect, screen shake): [`docs/combat.md`](docs/combat.md)
+```sh
+pnpm install
+pnpm play
+```
+
+- **Change or search something:** [`AGENTS.md`](AGENTS.md) has the commands and where everything is. It is written for coding agents, and works for people too.
+- **How combat works** (attack range, hitboxes, area of effect, screen shake): [`docs/combat.md`](docs/combat.md)
 
 ## Contents
 
 | Folder | What is in it |
 |---|---|
 | [`code/`](code) | Decompiled game code, one readable file per original module |
-| [`web/`](web) | The page around the game: loader, provider, ads, analytics and Yandex connector. The original files, which were never minified. |
+| [`web/`](web) | The page around the game: loader, provider, ads, analytics and Yandex connector. The original files, which were never minified, and the libraries they load in `lib/`. |
 | [`config/`](config) | Game config: cards, levels, campaign, economy, seasons, texts |
 | [`stats/`](stats) | Card and troop tables generated from `config/`. Start with [`cards_summary.md`](stats/cards_summary.md). |
 | [`assets/`](assets) | Audio, fonts, images, Spine skeletons and TexturePacker sheets |
 | [`v1.1.9/`](v1.1.9) | The old online version with chat, quests, leagues, cups and replays. Only what the current version does not have. |
 | [`docs/`](docs) | Findings about how the game works |
-| [`tools/`](tools) | The decompiler and the stats generator |
+| [`tools/`](tools) | Local play, combat experiments, the decompiler and the stats generator |
 
 ## Versions
 
@@ -66,35 +72,31 @@ In 1.1.9 the server computes the fights and the client only shows them. Its conf
 
 The current version was bundled again and run offline next to the original. It boots into the same match, and logged combat tests (range, splash, moving targets, screen shake) gave the same results.
 
-Good places to start:
-
-- `code/game/manage/behaviors/`: what troops, towers and projectiles do
-- `code/game/manage/special/AbilityOperator.js`: card abilities, including splash
-- `code/game/scene/SceneCamera.js`: camera and screen shake
-- `code/game/bot/AI2.js`: the bot behind "To Battle" and normal campaign levels. `TutorialBot1.js` to `TutorialBot4.js` are the tutorial ones.
-- `code/game/ways/BotWaysAStar.js`: bot pathfinding
-
 ## Assets
 
 - `assets/spine/scale-0.7/` holds the two skeletons that have no full-size version: the plague tower, and the newer peasant rig used by the web build. The APK's own peasant is in `assets/spine/game/units/`.
-- `assets/images/languages/` has the German and Turkish flags, cut from the web build's sheet.
+- `assets/images/languages/` has the German and Turkish flags, cut from the web build's half-size sheet.
+- `campaign-v1-0.json` had its own, taller `campaignMenu_closeBack.png`, which clashed with the one in `main-1-v1.json` that the code expects. That frame is removed.
 - `arrowSkeleton` is not included because it is an exact copy of `arrow`.
-- The code loads assets by their original paths, such as `graph/animations/v1/game/units/`, which is `assets/spine/game/units/` here.
+- The code loads assets by their original paths. `ROUTES` in `tools/play/serve.mjs` maps them to this repo.
 
-## Tools
+## Local play
 
-Regenerate the stat tables:
+`pnpm play` builds `code/` and serves it with `config/`, `assets/` and `web/`. It works offline. Compared with the real site:
 
-```sh
-node tools/generate_card_stats.mjs
-```
+- The art is the APK's full-size version, not the web's 0.7 scale.
+- Troops are drawn at 0.6 of their art. Build 19 uses 0.8 (`code/game/scene/items/UnitItem.js`), which makes them a third bigger than in the Poki, Minijuegos and older Yandex builds, and their health bar covers their head. `tools/play/Main.js` corrects it, so `code/` keeps the original number.
+- `tools/play/sdk.js` stands in for Yandex: no ads, and ad rewards are given at once.
+- New saves skip the tutorial.
+
+`pnpm lab` runs combat experiments like the ones behind `docs/combat.md`.
+
+## Decompiling
 
 Decompile a build. The original bundles are not in this repo. Build 19 came from `https://app-140656.games.s3.yandex.net/140656/sanz7sup5jvyxn2tbva0htnqji6191c8/scr/` (`main.js` SHA-256 `fa8121b2aa4a71fd0b3d32da99d8cb4b8fb4b0170aae0d660cef9269652d8de9`). Version 1.1.9 came from `assets/www/scr/Main.js` in its APK (SHA-256 `02f4615d78e3ec15945c7d27f17c8ce09a97d553736a112a68a1772722e9d8ca`), which needs no `FrameModule`.
 
 ```sh
-cd tools/decompile
-pnpm install --ignore-scripts
-node decompile.mjs OUT_DIR main.js FrameModule=frame.js
+pnpm decompile OUT_DIR main.js FrameModule=frame.js
 ```
 
-`OUT_DIR` is deleted first. The decompiler stops with an error if a module's exports, names, literals or statements no longer match the original. `node rebuild.mjs ../../code OUT_DIR` does the reverse and bundles `code/` back into `main.js` and `frame.js`.
+`OUT_DIR` is deleted first. The decompiler stops with an error if a module's exports, names, literals or statements no longer match the original. `pnpm bundle code OUT_DIR` does the reverse and bundles `code/` back into `main.js` and `frame.js`.
