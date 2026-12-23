@@ -32,6 +32,7 @@ async function run(step) {
     const result = await page.evaluate(step.slice(3));
     if (result !== undefined) console.log(result);
   } else {
+    if (!/^\d+,\d+(>\d+,\d+)?$/.test(step)) throw new Error(`unknown step: ${step}`);
     const [from, to] = step.split(">").map((point) => point.split(",").map(Number));
     await mouse.move(...from);
     await mouse.down();

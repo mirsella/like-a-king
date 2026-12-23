@@ -63,14 +63,18 @@ export async function serve(port = DEFAULT_PORT) {
 
     const route = ROUTES.find(([pattern]) => pattern.test(url));
     const file = route && path.join(repo, url.replace(...route));
-    if (!file?.startsWith(repo + path.sep) || !fs.statSync(file, { throwIfNoEntry: false })?.isFile()) return [404, "", "not found"];
+    if (!file?.startsWith(repo + path.sep) || !fs.statSync(file, { throwIfNoEntry: false })?.isFile()) {
+      // For bad config, the game itself only says "Loading failed!".
+      if (url.startsWith("/conf/")) console.error(`${url.replace("/conf/", "config/")}: not found`);
+      return [404, "", "not found"];
+    }
     const extension = path.extname(file);
     const body = fs.readFileSync(file);
     if (extension === ".json") {
       try {
         JSON.parse(body);
       } catch (error) {
-        console.error(`${path.relative(repo, file)}: ${error.message}`); // The game only says "Loading failed!".
+        console.error(`${path.relative(repo, file)}: ${error.message}`);
         return [500, "", error.message];
       }
     }

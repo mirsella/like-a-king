@@ -2,6 +2,9 @@
   "name": "like-a-king",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0"
+  },
   "scripts": {
     "play": "node tools/play/serve.mjs",
     "shot": "node tools/play/shot.mjs",

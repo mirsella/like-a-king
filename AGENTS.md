@@ -4,7 +4,7 @@ Decompiled game that runs from this repo: PIXI 4, plain JavaScript modules, no s
 
 ## Commands
 
-Run from the root, after `pnpm install`. They need Node 24 and Chromium at `/usr/bin/chromium` (or set `CHROMIUM`).
+Run from the root, after `pnpm install`. They need Node 22.18+ or 24.11+, and Chromium at `/usr/bin/chromium` (or set `CHROMIUM`).
 
 | Command                        | What it does                                                                                                           |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
@@ -83,4 +83,4 @@ Object.values(lak.game.players)
 - Combat looks random because troops search tile by tile and walk off centre. Read `docs/combat.md` before calling it a bug.
 - Troops are drawn at 0.75 of the size in `UnitItem.js`, see `tools/play/Main.js`. The original build has them too big.
 - "PvP" is a bot. No online play exists in `code/`.
-- `config/` JSON is parsed strictly, so no comments and no trailing commas. If the game shows a loading error, the terminal names the broken file.
+- `config/` JSON is parsed strictly, so no comments and no trailing commas. If the game shows a loading error, the terminal names the broken or missing file.

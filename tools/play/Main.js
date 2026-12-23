@@ -52,7 +52,7 @@ export class Main extends OriginalMain {
 
 /** Makes `Math.random` repeatable, so the same seed gives the same map, opponent and fight. */
 function seed(n = 1) {
-  Math.random = () => (n = (n * 1103515245 + 12345) % 2147483648) / 2147483648;
+  Math.random = () => (n = (Math.imul(n, 1103515245) + 12345) & 0x7fffffff) / 0x80000000;
 }
 
 /** Does what the "To Battle" button does, and waits until the match runs. */

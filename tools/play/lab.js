@@ -16,6 +16,7 @@ export async function startLab() {
 
   const { game } = lak;
   game.getNextTick = async () => {};
+  game.scenaryCompleteCheck = async () => {}; // Losing a castle does not end the match.
   await new Promise((resolve) => setTimeout(resolve, 500)); // Let the tick that is already running finish.
   game.ai = [];
   game.clientSession = 1000;
